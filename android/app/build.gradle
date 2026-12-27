@@ -1,0 +1,51 @@
+apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "com.facebook.react"
+
+react {
+    autolinkLibrariesWithApp()
+}
+
+android {
+    ndkVersion rootProject.ext.ndkVersion
+    buildToolsVersion rootProject.ext.buildToolsVersion
+    compileSdk rootProject.ext.compileSdkVersion
+
+    namespace "app.commutao"
+    defaultConfig {
+        applicationId "app.commutao"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        // El workflow de release saca la versión del tag.
+        versionCode((System.getenv("COMMUTAO_VERSION_CODE") ?: "1").toInteger())
+        versionName(System.getenv("COMMUTAO_VERSION_NAME") ?: "0.0.0-local")
+        buildConfigField "String", "UPDATE_REPO", "\"${System.getenv("COMMUTAO_REPO") ?: "aainzua/commutao"}\""
+    }
+    signingConfigs {
+        if (System.getenv("COMMUTAO_KEYSTORE")) {
+            publishing {
+                storeFile file(System.getenv("COMMUTAO_KEYSTORE"))
+                storePassword System.getenv("COMMUTAO_STORE_PASSWORD")
+                keyAlias System.getenv("COMMUTAO_KEY_ALIAS")
+                keyPassword System.getenv("COMMUTAO_KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            // Sin keystore propio se firma con la clave de desarrollo de este equipo. Android
+            // no deja actualizar entre firmas distintas: usa siempre la misma.
+            signingConfig signingConfigs.findByName("publishing") ?: signingConfigs.debug
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+        }
+    }
+}
+
+dependencies {
+    implementation("com.facebook.react:react-android")
+    implementation("com.facebook.react:hermes-android")
+}
+
+project.ext.vectoricons = [iconFontNames: ["MaterialCommunityIcons.ttf"]]
+apply from: "../../node_modules/react-native-vector-icons/fonts.gradle"

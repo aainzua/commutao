@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Commutao</string>
+    <string name="channel">Recordatorio de viajes</string>
+    <string name="reminder_title">¿Has llevado a alguien hoy?</string>
+    <string name="reminder_text">%1$s, ida y vuelta: %2$s</string>
+    <string name="reminder_confirm">Sí, los de siempre</string>
+    <string name="reminder_other">Hoy ha sido distinto</string>
+    <string name="reminder_none">Hoy no</string>
+    <string name="reminder_done">Apuntado. Se sumará al abrir Commutao.</string>
+</resources>
